@@ -49,7 +49,9 @@ class Conversation(Base):
     )
     title: Mapped[str | None] = mapped_column(String(512), nullable=True)
     model: Mapped[str | None] = mapped_column(String(128), nullable=True)
-    metadata: Mapped[dict | None] = mapped_column(JSONB, nullable=True, default=dict)
+    meta: Mapped[dict | None] = mapped_column(
+        "extra_meta", JSONB, nullable=True, default=dict
+    )
     message_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_utcnow, nullable=False

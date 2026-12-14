@@ -44,7 +44,9 @@ class User(Base):
     role: Mapped[str] = mapped_column(
         String(32), nullable=False, default="developer"
     )  # admin | developer | viewer | billing_admin
-    metadata: Mapped[dict | None] = mapped_column(JSONB, nullable=True, default=dict)
+    meta: Mapped[dict | None] = mapped_column(
+        "extra_meta", JSONB, nullable=True, default=dict
+    )
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_utcnow, nullable=False
