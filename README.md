@@ -62,11 +62,8 @@ npm run dev
 ### Production (Ubuntu 24.04)
 
 ```bash
-# Сервер автоматически деплоится через GitHub Actions
-# При push в master → автодеплой на .66
-
-# Ручной запуск:
-ssh ruslan@192.168.10.66
+# Деплой ручной (GitHub Actions на .66 недоступен из облака)
+ssh <deploy-host>
 cd /mnt/data/super-ai
 
 # Backend
